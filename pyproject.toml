@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medisearch-evidence"
+version = "0.1.0"
+description = "Medical evidence search SDK for AI agents and clinical RAG: cited passages from PubMed/PMC, 1,092 guideline organizations (AHA/ACC, ESC, USPSTF, WHO, KDIGO), and FDA/EMA drug labels."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+  { name = "MediSearch", email = "michal@medisearch.io" },
+]
+keywords = [
+  "medical-evidence",
+  "clinical-guidelines",
+  "pubmed",
+  "drug-labels",
+  "dailymed",
+  "fda",
+  "aha",
+  "esc",
+  "uspstf",
+  "kdigo",
+  "medical-rag",
+  "healthcare-ai",
+  "clinical-decision-support",
+  "citations",
+  "mcp",
+  "medisearch",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Healthcare Industry",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx>=0.23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+]
+
+[project.scripts]
+medisearch-evidence = "medisearch_evidence.cli:main"
+
+[project.urls]
+Homepage = "https://evidence.medisearch.io"
+Documentation = "https://evidence.medisearch.io"
+"Filter & Organization Reference" = "https://evidence.medisearch.io/reference"
+"OpenAPI Specification" = "https://evidence.medisearch.io/openapi.json"
+"MediSearch" = "https://medisearch.io"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+medisearch_evidence = ["py.typed"]
